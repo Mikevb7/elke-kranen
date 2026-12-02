@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { ArrowRight } from 'lucide-react';
 
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1920&q=80';
+const HERO_IMAGE = '/images/hero-bathroom.jpg';
 
 export function Hero() {
   return (
@@ -14,12 +14,12 @@ export function Hero() {
         alt="Moderne badkamer met premium kraan"
         fill
         sizes="100vw"
-        className="object-cover object-center opacity-40"
+        className="object-cover object-[65%_center] opacity-90"
         priority
       />
 
       {/* Dark gradient overlay — tekst links leesbaar houden */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/5" />
 
       {/* Gold accent line */}
       <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-transparent via-[#C9A96E] to-transparent opacity-60" />

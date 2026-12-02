@@ -4,10 +4,10 @@ import { PRODUCT_TYPES } from '@/lib/constants';
 import { ArrowRight } from 'lucide-react';
 
 const TYPE_IMAGES: Record<string, string> = {
-  douchekranen:        'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80',
-  wastafelkranen:      'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80',
-  badkranen:           'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&q=80',
-  badkameraccessoires: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80',
+  douchekranen:        '/images/collectie-douche.jpg',
+  wastafelkranen:      '/images/collectie-wastafel.jpg',
+  badkranen:           '/images/collectie-bad.jpg',
+  badkameraccessoires: '/images/collectie-accessoires.jpg',
 };
 
 export function TypeTiles() {

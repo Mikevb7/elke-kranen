@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { getAllProducts } from '@/lib/shopify';
+import { getAllProducts, loadProducts } from '@/lib/shopify';
 import { Container } from '@/components/ui/Container';
 import { ProductGrid } from '@/components/product/ProductGrid';
 import { ProductCardSkeleton } from '@/components/ui/Skeleton';
@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function SerieProducts({ serieUpper }: { serieUpper: string }) {
-  const products = await getAllProducts().catch(() => []);
+  const { products, failed } = await loadProducts(getAllProducts);
   const filtered = products.filter((p) => p.serie?.toUpperCase() === serieUpper);
-  return <ProductGrid products={filtered} />;
+  return <ProductGrid products={filtered} failed={failed} />;
 }
 
 export default async function SeriePage({ params }: Props) {

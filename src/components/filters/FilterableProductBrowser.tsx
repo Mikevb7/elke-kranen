@@ -12,6 +12,7 @@ import { useState } from 'react';
 
 interface FilterableProductBrowserProps {
   products: Product[];
+  failed?: boolean;
 }
 
 function FinishSwatch({ finish, active, onClick }: { finish: string; active: boolean; onClick: () => void }) {
@@ -80,7 +81,7 @@ function CheckboxFilter({
   );
 }
 
-export function FilterableProductBrowser({ products }: FilterableProductBrowserProps) {
+export function FilterableProductBrowser({ products, failed }: FilterableProductBrowserProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
@@ -227,6 +228,7 @@ export function FilterableProductBrowser({ products }: FilterableProductBrowserP
 
         <ProductGrid
           products={filtered}
+          failed={failed}
           activeFinish={filters.afwerking.length === 1 ? filters.afwerking[0] : undefined}
         />
       </div>

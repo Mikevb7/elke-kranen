@@ -36,6 +36,18 @@ export async function shopifyFetch<T>({ query, variables, tags, cache = 'force-c
   return json.data as T;
 }
 
+export type ProductsResult = { products: Product[]; failed: boolean };
+
+/** Laadt producten; bij een Shopify-fout krijg je failed=true i.p.v. een stille lege lijst. */
+export async function loadProducts(fn: () => Promise<Product[]>): Promise<ProductsResult> {
+  try {
+    return { products: await fn(), failed: false };
+  } catch (err) {
+    console.error('[shopify] producten laden mislukt:', err);
+    return { products: [], failed: true };
+  }
+}
+
 export async function getAllProducts(): Promise<Product[]> {
   const data = await shopifyFetch<{ products: { nodes: ShopifyProductRaw[] } }>({
     query: GET_ALL_PRODUCTS,

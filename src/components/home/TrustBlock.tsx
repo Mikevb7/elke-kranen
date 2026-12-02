@@ -1,4 +1,4 @@
-import { USPS, WARRANTY_YEARS, RETURN_DAYS, FREE_SHIPPING_THRESHOLD } from '@/lib/constants';
+import { USPS } from '@/lib/constants';
 import { Truck, Shield, RotateCcw, Headphones } from 'lucide-react';
 
 const ICONS = { truck: Truck, shield: Shield, 'rotate-ccw': RotateCcw, headphones: Headphones } as const;
@@ -26,14 +26,6 @@ export function TrustBlock() {
           })}
         </div>
 
-        <div className="mt-12 rounded-2xl bg-[#1A1A1A] p-8 text-center text-white">
-          <p className="text-lg font-bold">
-            Gratis verzending bij bestellingen vanaf €{FREE_SHIPPING_THRESHOLD}
-          </p>
-          <p className="mt-2 text-sm text-white/60">
-            {RETURN_DAYS} dagen retour · {WARRANTY_YEARS} jaar garantie · Vakkundige service
-          </p>
-        </div>
       </div>
     </section>
   );

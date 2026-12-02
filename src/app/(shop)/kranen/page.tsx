@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { getAllProducts } from '@/lib/shopify';
+import { getAllProducts, loadProducts } from '@/lib/shopify';
 import { Container } from '@/components/ui/Container';
 import { FilterableProductBrowser } from '@/components/filters/FilterableProductBrowser';
 import { ProductCardSkeleton } from '@/components/ui/Skeleton';
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 async function ProductBrowser() {
-  const products = await getAllProducts().catch(() => []);
-  return <FilterableProductBrowser products={products} />;
+  const { products, failed } = await loadProducts(getAllProducts);
+  return <FilterableProductBrowser products={products} failed={failed} />;
 }
 
 export default function KranenPage() {

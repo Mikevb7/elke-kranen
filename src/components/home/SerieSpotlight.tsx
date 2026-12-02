@@ -4,7 +4,7 @@ import type { Product } from '@/lib/shopify/types';
 import { ProductCard } from '@/components/product/ProductCard';
 import { ArrowRight } from 'lucide-react';
 
-const BANNER_IMAGE = 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80';
+const BANNER_IMAGE = '/images/monza-spotlight.jpg';
 
 interface SerieSpotlightProps {
   products: Product[];

@@ -1,30 +1,10 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { PRODUCT_TYPES, SERIES, USPS } from '@/lib/constants';
-import { Truck, Shield, RotateCcw, Headphones } from 'lucide-react';
-
-const ICONS = { truck: Truck, shield: Shield, 'rotate-ccw': RotateCcw, headphones: Headphones } as const;
+import { PRODUCT_TYPES, SERIES } from '@/lib/constants';
 
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-[#E7E5E1] bg-[#F6F5F3]">
-      {/* USP strip */}
-      <div className="border-b border-[#E7E5E1] bg-white">
-        <Container>
-          <div className="grid grid-cols-2 gap-4 py-8 md:grid-cols-4">
-            {USPS.map((usp) => {
-              const Icon = ICONS[usp.icon as keyof typeof ICONS];
-              return (
-                <div key={usp.text} className="flex items-center gap-3">
-                  <Icon size={20} className="shrink-0 text-[#C9A96E]" />
-                  <span className="text-sm font-medium text-[#1A1A1A]">{usp.text}</span>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </div>
-
       <Container>
         <div className="grid gap-8 py-12 md:grid-cols-4">
           <div>

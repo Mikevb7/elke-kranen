@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { getProductsByType } from '@/lib/shopify';
+import { getProductsByType, loadProducts } from '@/lib/shopify';
 import { Container } from '@/components/ui/Container';
 import { FilterableProductBrowser } from '@/components/filters/FilterableProductBrowser';
 import { ProductCardSkeleton } from '@/components/ui/Skeleton';
@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 async function ProductBrowser({ type }: { type: string }) {
   const productType = PRODUCT_TYPE_SLUGS[type];
-  const products = await getProductsByType(productType).catch(() => []);
-  return <FilterableProductBrowser products={products} />;
+  const { products, failed } = await loadProducts(() => getProductsByType(productType));
+  return <FilterableProductBrowser products={products} failed={failed} />;
 }
 
 export default async function KranenTypePage({ params }: Props) {

@@ -1,8 +1,14 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { SERIES } from '@/lib/constants';
 import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
+
+const SERIE_IMAGES: Record<string, string> = {
+  MONZA: '/images/monza-spotlight.jpg',
+  TIVOLI: '/images/tivoli-collectie.jpg',
+};
 
 export const metadata: Metadata = {
   title: 'Collecties',
@@ -23,25 +29,28 @@ export default function CollectiesPage() {
             <Link
               key={serie}
               href={`/collecties/${serie.toLowerCase()}`}
-              className="group relative overflow-hidden rounded-2xl bg-[#F6F5F3] p-10 transition-all duration-300 hover:bg-[#1A1A1A] min-h-[280px] flex flex-col justify-end"
+              className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl bg-[#1A1A1A] p-8 sm:p-10"
             >
-              <div className="absolute right-8 top-8 text-[120px] font-black leading-none opacity-5 group-hover:opacity-10 transition-opacity select-none">
-                {serie[0]}
+              <Image
+                src={SERIE_IMAGES[serie]}
+                alt={`Serie ${serie}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+              <div className="relative">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#C9A96E]">Serie</p>
+                <h2 className="text-3xl font-bold text-white">{serie}</h2>
+                <p className="mt-2 max-w-xs text-sm text-white/70">
+                  {serie === 'MONZA'
+                    ? 'Tijdloos en strak — voor de moderne badkamer.'
+                    : 'Elegant en verfijnd — voor wie het verschil wil maken.'}
+                </p>
+                <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors group-hover:text-[#C9A96E]">
+                  Bekijk collectie <ArrowRight size={14} />
+                </span>
               </div>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#C9A96E]">
-                Serie
-              </p>
-              <h2 className="text-3xl font-bold text-[#1A1A1A] group-hover:text-white transition-colors">
-                {serie}
-              </h2>
-              <p className="mt-2 text-sm text-[#5A5A5A] group-hover:text-white/60 transition-colors max-w-xs">
-                {serie === 'MONZA'
-                  ? 'Tijdloos en strak — voor de moderne badkamer.'
-                  : 'Elegant en verfijnd — voor wie het verschil wil maken.'}
-              </p>
-              <span className="mt-4 flex items-center gap-1.5 text-sm font-medium text-[#5A5A5A] group-hover:text-[#C9A96E] transition-colors">
-                Bekijk collectie <ArrowRight size={14} />
-              </span>
             </Link>
           ))}
         </div>
